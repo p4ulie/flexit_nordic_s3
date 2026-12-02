@@ -23,9 +23,31 @@ The unit is controlled over **BACnet/IP**: UDP port 47808 on the local network. 
 How the protocol works (objects, command priority, packet bytes) is covered in [BACNET.md](docs/BACNET.md).
 TapHome reads the temperatures and the operation mode over the same protocol: [TAPHOME.md](docs/TAPHOME.md).
 
+### Connecting the Flexit GO app to the unit
+
+The unit has no Wi-Fi of its own. Connect it to the home router with a network cable (the port is on top of the unit),
+or through Flexit's access-point accessory (manual 116734). Then:
+
+1. Put the phone on the same local network as the unit.
+2. Open **Flexit GO** and tap **Find product** on the main screen. The app finds the unit with a broadcast on the LAN.
+3. Select the unit and connect.
+4. To open the installer menus, log in with the **installer code**. The factory default is `1000` unless whoever
+   installed the unit changed it.
+
+On the same network the app talks to the unit directly over BACnet/IP, like this library does. To use the app away from
+home, the app goes through Flexit's cloud. That needs the unit to have internet access. According to user reports, not
+Flexit's own documents, it also needs the unit registered to a Flexit account that you log in to in the app.
+
+Sources:
+- the Nordic S3 installation instructions ("Internet access" and "Starting");
+- the [Home Assistant Flexit BACnet docs](https://www.home-assistant.io/integrations/flexit_bacnet/) for the app steps and code `1000`.
+
+The step-by-step guides are Flexit's start-up guides 116908 (end user) and 116628 (installer). These were not
+available online when this was written.
+
 ### Finding the connection parameters
 
-Get both values from the **Flexit GO** app, the same app that connects the unit to Flexit's cloud. Look under
+Get both values from the **Flexit GO** app (connected as above). Log in with the installer code, then look under
 **More → Installer → Communication → BACnet settings**:
 
 | `.env` | Flexit GO field | Example |
